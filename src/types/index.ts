@@ -94,13 +94,23 @@ export type QuizQuestion =
   | MatchingQuestion
   | FillBlankQuestion;
 
+export interface MiniGameItem {
+  id: string;
+  label: string;
+  icon?: string;
+  order?: number; // sequence-builder: correct position, ascending
+  matchId?: string; // memory-match: items sharing matchId are a pair
+}
+
 export interface MiniGameConfig {
   id: string;
-  type: string; // e.g. "pyramid-builder"
+  type: "sequence-builder" | "memory-match" | "reflex-tap";
   title: string;
   instructions: string;
   xpReward: number;
   coinReward: number;
+  items?: MiniGameItem[];
+  rounds?: number; // reflex-tap: number of successful taps required
 }
 
 export interface Artifact {

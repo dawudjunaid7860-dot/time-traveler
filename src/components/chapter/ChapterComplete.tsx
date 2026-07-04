@@ -54,7 +54,7 @@ export function ChapterComplete({ chapter, quizScore, onContinue }: ChapterCompl
         >
           <Sparkles className="text-tt-teal mb-1" size={22} />
           <p className="font-mono font-bold text-lg">+{chapter.xpTotal}</p>
-          <p className="text-xs text-tt-parchment/50">XP Earned</p>
+          <p className="text-xs text-tt-parchment/50">Completion Bonus XP</p>
         </motion.div>
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -64,10 +64,13 @@ export function ChapterComplete({ chapter, quizScore, onContinue }: ChapterCompl
         >
           <Coins className="text-tt-gold mb-1" size={22} />
           <p className="font-mono font-bold text-lg">+{chapter.coinTotal}</p>
-          <p className="text-xs text-tt-parchment/50">Coins Earned</p>
+          <p className="text-xs text-tt-parchment/50">Completion Bonus Coins</p>
         </motion.div>
       </div>
 
+      <p className="text-[11px] text-tt-parchment/40 -mt-3 mb-6">
+        Plus whatever you already earned exploring, learning, and quizzing this chapter.
+      </p>
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}

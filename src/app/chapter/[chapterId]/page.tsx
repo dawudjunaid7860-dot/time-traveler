@@ -9,7 +9,7 @@ import { ChapterIntro } from "@/components/chapter/ChapterIntro";
 import { ExploreScene } from "@/components/chapter/ExploreScene";
 import { LessonReader } from "@/components/chapter/LessonReader";
 import { QuizEngine } from "@/components/chapter/QuizEngine";
-import { PyramidBuilder } from "@/components/chapter/minigames/PyramidBuilder";
+import { MiniGameRouter } from "@/components/chapter/MiniGameRouter";
 import { ChapterComplete } from "@/components/chapter/ChapterComplete";
 import { StageProgress, Stage } from "@/components/chapter/StageProgress";
 import { usePlayerStore } from "@/store/usePlayerStore";
@@ -99,8 +99,11 @@ export default function ChapterPage({ params }: { params: Promise<{ chapterId: s
   async function handleMiniGameComplete() {
     if (!chapter) return;
     await markMiniGameComplete(chapterId);
-    await addXp(chapter.miniGame.xpReward);
-    await addCoins(chapter.miniGame.coinReward + chapter.coinTotal);
+    // chapter.xpTotal / coinTotal are the full chapter completion bonus,
+    // covering the mini-game's own reward plus a completion bonus on top of
+    // what was already earned incrementally from hotspots/quiz.
+    await addXp(chapter.xpTotal);
+    await addCoins(chapter.coinTotal);
     await collectArtifact(chapter.artifact.id);
     await earnBadge(chapter.badge.id);
     await completeChapter(chapterId);
@@ -154,7 +157,7 @@ export default function ChapterPage({ params }: { params: Promise<{ chapterId: s
             <QuizEngine chapter={chapter} onQuizComplete={handleQuizComplete} />
           )}
 
-          {phase === "play" && <PyramidBuilder onComplete={handleMiniGameComplete} />}
+          {phase === "play" && <MiniGameRouter chapter={chapter} onComplete={handleMiniGameComplete} />}
 
           {phase === "complete" && (
             <ChapterComplete

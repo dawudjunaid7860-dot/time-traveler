@@ -10,8 +10,8 @@ export const ancientEgypt: ChapterContent = {
   colorAccent: "#F0B429",
   icon: "Pyramid",
   status: "unlocked",
-  xpTotal: 480,
-  coinTotal: 140,
+  xpTotal: 185, // = 5 hotspots (75) + 6 quiz questions (70) + mini-game (40)
+  coinTotal: 30, // = mini-game reward; no other action grants coins in this chapter
 
   introNarration:
     "The timeline flickers. A wall of sand rises where a river should be — Ancient Egypt is fading from history. Step through the portal, Time Traveler. The Nile is waiting.",
@@ -189,12 +189,19 @@ export const ancientEgypt: ChapterContent = {
 
   miniGame: {
     id: "pyramid-builder",
-    type: "pyramid-builder",
+    type: "sequence-builder",
     title: "Build the Great Pyramid",
     instructions:
-      "Drag limestone blocks into place, largest to smallest, before the sun sets. Stack correctly to earn bonus XP!",
+      "Tap blocks largest to smallest to stack the pyramid correctly before the sun sets.",
     xpReward: 40,
     coinReward: 30,
+    items: [
+      { id: "b1", label: "Massive Foundation Block", order: 1 },
+      { id: "b2", label: "Large Base Block", order: 2 },
+      { id: "b3", label: "Mid-Tier Block", order: 3 },
+      { id: "b4", label: "Upper Block", order: 4 },
+      { id: "b5", label: "Golden Capstone", order: 5 },
+    ],
   },
 
   artifact: {

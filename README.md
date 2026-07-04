@@ -5,16 +5,17 @@
 An educational adventure game where players repair a broken historical timeline
 by exploring, learning, and mastering history — one chapter at a time.
 
-## Status: MVP, one fully-built reference chapter
+## Status: MVP, two fully-built reference chapters
 
-This is a working app shell + one complete chapter, not a finished 50-chapter
-product. Scope decisions made for this pass:
+This is a working app shell + two complete chapters, not a finished 50-chapter
+product. Scope decisions made across this build:
 
 | Area | Decision |
 |---|---|
 | Backend | Mock (localStorage) — no account needed, works offline. Firebase code is scaffolded but inactive. |
 | Voice narration | Not implemented this pass. |
-| Content | 1 of 50 chapters fully authored (Ancient Egypt) — lessons, quiz, mini-game, artifact, badge. The other 49 exist as locked timeline nodes only. |
+| Content | 2 of 50 chapters fully authored (Dinosaurs, Ancient Egypt) — lessons, quiz, mini-game, artifact, badge each. The other 48 exist as locked timeline nodes only. |
+| Mini-games | 3 reusable mechanics (`sequence-builder`, `memory-match`, `reflex-tap`) that any chapter re-skins via its `miniGame` config, rather than one bespoke game per chapter — this is what actually makes 50 chapters tractable. |
 
 ## Run it
 
@@ -24,8 +25,8 @@ npm run dev
 ```
 
 Open http://localhost:3000. Create a Time Traveler, pick a grade, pull the
-lever, and play through Ancient Egypt — the only unlockable chapter with real
-content in this build.
+lever, and play through Dinosaurs first, then Ancient Egypt — the two
+chapters with real content in this build.
 
 ## Going from MVP to production
 
@@ -38,19 +39,22 @@ content in this build.
   etc.) against real Auth/Firestore calls. Every other file in the app calls
   through this one adapter, so no other code needs to change.
 
-**2. Author the remaining 49 chapters**
-- Copy `src/data/chapters/_template.ts`, follow `ancient-egypt.ts` as the
-  worked example (grade 6–10 adapted lesson text, all 4 quiz types, one
-  mini-game, one artifact, one badge).
+**2. Author the remaining 48 chapters**
+- Copy `src/data/chapters/_template.ts`, follow `dinosaurs.ts` or
+  `ancient-egypt.ts` as worked examples (grade 6–10 adapted lesson text, all
+  4 quiz types, one of the 3 mini-game mechanics, one artifact, one badge).
 - Register each new chapter in `src/data/chapters/index.ts`.
 - Update the matching entry's `status` in `src/data/timeline.ts` from
   `"locked"` once content exists, and wire real unlock logic (currently: the
   only unlocked chapter is whatever `currentChapterId` points to).
 
 **3. Mini-games**
-- Only Pyramid Builder (Ancient Egypt) exists. Each new chapter with a unique
-  mechanic needs its own component in `src/components/chapter/minigames/`,
-  following the same `onComplete` callback contract.
+- All 50 chapters are meant to reuse the same 3 mechanics
+  (`sequence-builder`, `memory-match`, `reflex-tap` — see
+  `src/components/chapter/MiniGameRouter.tsx`), re-themed per chapter via the
+  `miniGame` config (title, instructions, items, color). Only add a 4th
+  bespoke mechanic if a chapter genuinely can't be expressed by the existing
+  three — each new one-off mechanic is real engineering, not a template fill.
 
 **4. Voice narration**
 - Cheapest: browser `SpeechSynthesis` API, free but robotic.

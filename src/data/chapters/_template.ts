@@ -33,11 +33,12 @@ export const templateChapter: ChapterContent = {
   quiz: [],
   miniGame: {
     id: "",
-    type: "",
+    type: "sequence-builder",
     title: "",
     instructions: "",
     xpReward: 0,
     coinReward: 0,
+    items: [],
   },
   artifact: { id: "", name: "", description: "", icon: "", rarity: "common" },
   badge: { id: "", name: "", description: "", icon: "" },
